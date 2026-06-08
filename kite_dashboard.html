@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kite — Founder Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  body { background:#F8F7FF; color:#1A1A2E; font-family:'Inter',system-ui,sans-serif; }
+  :root {
+    --green:#00C07F; --dark:#1A1A2E; --gray:#6B7280;
+    --amber:#F59E0B; --card-shadow:0 1px 4px rgba(0,0,0,.10);
+  }
+  .kite-green { color:var(--green); }
+  .card { background:#fff; border-radius:12px; box-shadow:var(--card-shadow); padding:20px; }
+  .metric-number { font-size:2.2rem; font-weight:800; line-height:1.1; color:var(--dark); }
+  .metric-sub { font-size:.78rem; color:var(--gray); margin-top:4px; }
+  .badge-green { color:var(--green); font-weight:700; font-size:.85rem; }
+  .badge-amber { color:var(--amber); font-weight:700; font-size:.85rem; }
+  table.channel-table { border-collapse:collapse; width:100%; }
+  table.channel-table th {
+    background:var(--green); color:#fff; font-weight:700;
+    padding:10px 14px; text-align:left; font-size:.82rem;
+  }
+  table.channel-table td { padding:9px 14px; font-size:.83rem; border-bottom:1px solid #f0f0f0; }
+  table.channel-table tr:nth-child(even) td { background:#F0FBF5; }
+  .top-channel td { background:#E6FFF4 !important; font-weight:700; }
+  .action-card {
+    background:#fff; border-left:4px solid var(--amber);
+    border-radius:8px; padding:16px; flex:1; min-width:220px;
+  }
+  .action-card h4 { font-weight:700; font-size:.92rem; margin-bottom:6px; }
+  .action-card p  { font-size:.80rem; color:var(--gray); line-height:1.5; }
+  .mini-bar-wrap  { margin-top:8px; }
+  .mini-bar-label { font-size:.75rem; color:var(--gray); margin-bottom:2px; display:flex; justify-content:space-between; }
+  .mini-bar-bg    { background:#E5E7EB; border-radius:99px; height:10px; overflow:hidden; }
+  .mini-bar-fill  { height:10px; border-radius:99px; background:var(--green); }
+  nav { background:var(--dark); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="flex items-center justify-between px-8 py-4">
+  <div class="flex items-center gap-3">
+    <div style="width:36px;height:36px;background:var(--green);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+      <span style="color:#fff;font-weight:900;font-size:1.1rem;">K</span>
+    </div>
+    <span style="color:#fff;font-weight:800;font-size:1.15rem;letter-spacing:-.3px;">Kite — Founder Dashboard</span>
+  </div>
+  <div style="color:#9CA3AF;font-size:.83rem;">Week of 2 Jun 2026 &nbsp;·&nbsp; Southeast Asia Launch Phase</div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="px-8 py-6 max-w-screen-xl mx-auto">
+
+  <!-- METRIC CARDS -->
+  <div class="grid grid-cols-4 gap-5 mb-6" style="align-items:stretch;">
+
+    <!-- Card 1: Quality Active Users -->
+    <div class="card cursor-pointer hover:shadow-md transition-shadow"
+         onclick="logMetric('Quality Active Users','1,240')">
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:8px;">Quality Active Users</div>
+      <div class="metric-number">1,240</div>
+      <div class="metric-sub">Users matching ICP with ≥1 card transaction this week</div>
+      <div class="badge-green mt-3">↑ +12% week-on-week</div>
+    </div>
+
+    <!-- Card 2: Feature Adoption mini-bars -->
+    <div class="card cursor-pointer hover:shadow-md transition-shadow"
+         onclick="logMetric('Feature Adoption','Card Spend 68%, Send/Receive 45%, Off-ramp 23%')">
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:8px;">Feature Adoption — This Week's Cohort</div>
+      <div class="mini-bar-wrap">
+        <div class="mini-bar-label"><span>Card Spend</span><span style="color:var(--dark);font-weight:700;">68%</span></div>
+        <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:68%;"></div></div>
+      </div>
+      <div class="mini-bar-wrap" style="margin-top:10px;">
+        <div class="mini-bar-label"><span>Send / Receive</span><span style="color:var(--dark);font-weight:700;">45%</span></div>
+        <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:45%;"></div></div>
+      </div>
+      <div class="mini-bar-wrap" style="margin-top:10px;">
+        <div class="mini-bar-label"><span>Off-ramp Attempt</span><span style="color:var(--dark);font-weight:700;">23%</span></div>
+        <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:23%;"></div></div>
+      </div>
+    </div>
+
+    <!-- Card 3: Weekly Revenue -->
+    <div class="card cursor-pointer hover:shadow-md transition-shadow"
+         onclick="logMetric('Weekly Revenue','$4,820')">
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:8px;">Weekly Revenue</div>
+      <div class="metric-number">$4,820</div>
+      <div class="metric-sub">FX spread + top-up fees — USD</div>
+      <div class="badge-green mt-3">↑ +8% week-on-week</div>
+    </div>
+
+    <!-- Card 4: Channel Performance -->
+    <div class="card cursor-pointer hover:shadow-md transition-shadow"
+         onclick="logMetric('Top Channel','Telegram VN — 52% activation')">
+      <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:8px;">Channel Performance</div>
+      <div style="display:flex;align-items:baseline;gap:8px;">
+        <span style="font-size:1.1rem;font-weight:800;">Telegram VN</span>
+        <span class="badge-green">52% activation</span>
+      </div>
+      <div class="metric-sub mb-2">Top channel this week</div>
+      <table style="width:100%;font-size:.75rem;border-collapse:collapse;margin-top:6px;">
+        <thead>
+          <tr style="border-bottom:2px solid var(--green);">
+            <th style="text-align:left;padding:3px 0;color:var(--gray);font-weight:600;">Channel</th>
+            <th style="text-align:right;padding:3px 0;color:var(--gray);font-weight:600;">Signups</th>
+            <th style="text-align:right;padding:3px 0;color:var(--gray);font-weight:600;">Act.%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#E6FFF4;">
+            <td style="padding:4px 0;font-weight:700;">Telegram VN</td>
+            <td style="text-align:right;font-weight:700;">340</td>
+            <td style="text-align:right;font-weight:700;color:var(--green);">52%</td>
+          </tr>
+          <tr>
+            <td style="padding:4px 0;">Filipino FB</td>
+            <td style="text-align:right;">280</td>
+            <td style="text-align:right;color:var(--gray);">44%</td>
+          </tr>
+          <tr>
+            <td style="padding:4px 0;">Deel Partner</td>
+            <td style="text-align:right;">120</td>
+            <td style="text-align:right;color:var(--gray);">71%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHARTS ROW -->
+  <div class="flex gap-5 mb-6" style="align-items:stretch;">
+
+    <!-- Chart 1: Line — 6-Month Projection (55%) -->
+    <div class="card" style="flex:0 0 55%;">
+      <div style="font-weight:800;font-size:1rem;margin-bottom:14px;">Active Users — 6-Month Projection</div>
+      <canvas id="lineChart" height="220"></canvas>
+    </div>
+
+    <!-- Chart 2: Horizontal Bar — Revenue by Market (45%) -->
+    <div class="card" style="flex:1;">
+      <div style="font-weight:800;font-size:1rem;margin-bottom:14px;">Month-6 Revenue Projection by Market (Base Case)</div>
+      <canvas id="barMarket" height="220"></canvas>
+    </div>
+
+  </div>
+
+  <!-- CHANNEL TABLE -->
+  <div class="card mb-6">
+    <div style="font-weight:800;font-size:1rem;margin-bottom:14px;">Channel Performance — This Week</div>
+    <table class="channel-table">
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>This Week Signups</th>
+          <th>Activation Rate</th>
+          <th>30-Day Retention</th>
+          <th>CAC</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="top-channel"><td>Telegram VN</td><td>340</td><td>52%</td><td>38%</td><td>$9</td><td>🟢 Scale</td></tr>
+        <tr class="top-channel"><td>Filipino FB Groups</td><td>280</td><td>44%</td><td>31%</td><td>$11</td><td>🟢 Scale</td></tr>
+        <tr class="top-channel"><td>Deel Partnership</td><td>120</td><td>71%</td><td>55%</td><td>$14</td><td>🟢 Scale</td></tr>
+        <tr><td>Twitter/X SG</td><td>95</td><td>29%</td><td>18%</td><td>$22</td><td>🟡 Monitor</td></tr>
+        <tr><td>Paid Social</td><td>60</td><td>18%</td><td>9%</td><td>$38</td><td>🔴 Pause</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ACTION PANEL -->
+  <div style="background:#FFF3CD;border-radius:12px;padding:20px 24px;border:1px solid #F59E0B22;">
+    <div style="font-weight:800;font-size:1rem;margin-bottom:14px;color:#92400E;">⚠ Action Required This Week</div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+
+      <div class="action-card">
+        <h4>Quality Active Users</h4>
+        <p>Below 20% of registered users → Stop acquisition. Interview 10 users. Identify the drop point in onboarding before resuming paid spend.</p>
+      </div>
+
+      <div class="action-card">
+        <h4>Philippines Off-ramp</h4>
+        <p>Partnership with Coins.ph unconfirmed. Launch is conditional. The 25,000-user Philippines target is at risk until the off-ramp agreement is signed.</p>
+      </div>
+
+      <div class="action-card">
+        <h4>Reap / Payward Card Infrastructure</h4>
+        <p>Card infrastructure partner under acquisition. Confirm contractual protection and continuity clauses before scaling card issuance volumes.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div style="text-align:center;margin-top:24px;font-size:.74rem;color:var(--gray);">
+    Data as of Week 1 &nbsp;|&nbsp; Kite Strategy — June 2026 &nbsp;|&nbsp;
+    Sources: BVNK 2026, Chainalysis 2025, RebelFi, kiteapp.xyz
+  </div>
+
+</div>
+
+<script>
+// ── utility ──────────────────────────────────────────────────────────────────
+function logMetric(name, value) {
+  console.log('[Kite Dashboard] Metric clicked:', name, '→', value);
+}
+
+const GREEN  = '#00C07F';
+const AMBER  = '#F59E0B';
+const RED    = '#EF4444';
+const DARK   = '#1A1A2E';
+
+// ── Chart 1: Line — Active Users 6-Month Projection ─────────────────────────
+const lineCtx = document.getElementById('lineChart').getContext('2d');
+new Chart(lineCtx, {
+  type: 'line',
+  data: {
+    labels: ['Month 1','Month 2','Month 3','Month 4','Month 5','Month 6'],
+    datasets: [
+      {
+        label: 'Conservative',
+        data: [800, 2100, 4500, 8200, 14000, 22000],
+        borderColor: RED,
+        borderDash: [6,4],
+        borderWidth: 2.5,
+        pointBackgroundColor: RED,
+        pointRadius: 4,
+        fill: false,
+        tension: 0.35,
+      },
+      {
+        label: 'Base',
+        data: [1200, 4800, 12000, 28000, 58000, 100000],
+        borderColor: AMBER,
+        borderWidth: 2.5,
+        pointBackgroundColor: AMBER,
+        pointRadius: 4,
+        fill: false,
+        tension: 0.35,
+      },
+      {
+        label: 'Optimistic',
+        data: [2000, 9000, 26000, 62000, 98000, 140000],
+        borderColor: GREEN,
+        borderWidth: 3,
+        pointBackgroundColor: GREEN,
+        pointRadius: 5,
+        fill: false,
+        tension: 0.35,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'bottom', labels:{ usePointStyle:true, padding:16, font:{size:12} } },
+      tooltip: { mode:'index', intersect:false },
+    },
+    scales: {
+      y: {
+        min: 0,
+        max: 140000,
+        ticks: {
+          callback: v => v >= 1000 ? (v/1000)+'K' : v,
+          font: { size: 11 },
+        },
+        grid: { color:'#F3F4F6' },
+      },
+      x: {
+        grid: { display: false },
+        ticks: { font:{ size: 11 } },
+      },
+    },
+  },
+});
+
+// ── Chart 2: Horizontal Bar — Revenue by Market ──────────────────────────────
+const barCtx = document.getElementById('barMarket').getContext('2d');
+new Chart(barCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Vietnam', 'Malaysia', 'Singapore', 'Philippines\n(Conditional)'],
+    datasets: [{
+      label: 'Month-6 Revenue (USD)',
+      data: [48000, 28000, 35000, 52000],
+      backgroundColor: [GREEN, GREEN, GREEN, AMBER],
+      borderRadius: 6,
+      borderSkipped: false,
+    }],
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        callbacks: {
+          label: ctx => '$' + ctx.raw.toLocaleString(),
+        },
+      },
+    },
+    scales: {
+      x: {
+        ticks: {
+          callback: v => '$' + (v/1000).toFixed(0) + 'K',
+          font: { size: 11 },
+        },
+        grid: { color:'#F3F4F6' },
+      },
+      y: {
+        grid: { display: false },
+        ticks: { font:{ size: 11 } },
+      },
+    },
+  },
+});
+</script>
+</body>
+</html>
