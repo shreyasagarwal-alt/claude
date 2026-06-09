@@ -80,8 +80,8 @@
         <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:45%;"></div></div>
       </div>
       <div class="mini-bar-wrap" style="margin-top:10px;">
-        <div class="mini-bar-label"><span>Off-ramp Attempt</span><span style="color:var(--dark);font-weight:700;">23%</span></div>
-        <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:23%;"></div></div>
+        <div class="mini-bar-label"><span>Fiat On-Ramp</span><span style="color:var(--dark);font-weight:700;">18%</span></div>
+        <div class="mini-bar-bg"><div class="mini-bar-fill" style="width:18%;"></div></div>
       </div>
     </div>
 
@@ -90,7 +90,8 @@
          onclick="logMetric('Weekly Revenue','$4,820')">
       <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--green);margin-bottom:8px;">Weekly Revenue</div>
       <div class="metric-number">$4,820</div>
-      <div class="metric-sub">FX spread + top-up fees — USD</div>
+      <div class="metric-sub">Top-up fees (0.5%) + interchange income (est. 0.4% of card spend)</div>
+      <div class="metric-sub" style="font-size:0.72rem;font-style:italic;margin-top:3px;">Cashback cost: $0 — Phase 2 feature not yet active</div>
       <div class="badge-green mt-3">↑ +8% week-on-week</div>
     </div>
 
@@ -132,6 +133,9 @@
     </div>
   </div>
 
+  <!-- RESEARCH PHASE INDICATOR -->
+  <div style="background:#F0FBF5;border-left:3px solid #00C07F;border-radius:6px;padding:8px 16px;font-size:0.80rem;color:#1A1A2E;margin-bottom:20px;">Research active: First 60 days — ICP validation / feature adoption mapping / non-transactor interviews in progress</div>
+
   <!-- CHARTS ROW -->
   <div class="flex gap-5 mb-6" style="align-items:stretch;">
 
@@ -145,6 +149,7 @@
     <div class="card" style="flex:1;">
       <div style="font-weight:800;font-size:1rem;margin-bottom:14px;">Month-6 Revenue Projection by Market (Base Case)</div>
       <canvas id="barMarket" height="220"></canvas>
+      <div style="font-size:0.72rem;color:var(--gray);font-style:italic;margin-top:10px;">Philippines revenue excluded from base case until Coins.ph agreement is confirmed.</div>
     </div>
 
   </div>
@@ -166,11 +171,12 @@
       <tbody>
         <tr class="top-channel"><td>Telegram VN</td><td>340</td><td>52%</td><td>38%</td><td>$9</td><td>🟢 Scale</td></tr>
         <tr class="top-channel"><td>Filipino FB Groups</td><td>280</td><td>44%</td><td>31%</td><td>$11</td><td>🟢 Scale</td></tr>
+        <tr><td>SEA Telegram (SG + KL)</td><td>95</td><td>47%</td><td>34%</td><td>$12</td><td>🟢 Scale</td></tr>
         <tr class="top-channel"><td>Deel Partnership</td><td>120</td><td>71%</td><td>55%</td><td>$14</td><td>🟢 Scale</td></tr>
-        <tr><td>Twitter/X SG</td><td>95</td><td>29%</td><td>18%</td><td>$22</td><td>🟡 Monitor</td></tr>
         <tr><td>Paid Social</td><td>60</td><td>18%</td><td>9%</td><td>$38</td><td>🔴 Pause</td></tr>
       </tbody>
     </table>
+    <div style="font-size:0.72rem;color:var(--gray);font-style:italic;margin-top:8px;">Twitter/X SEA: low activation observed. Monitoring only. Not included in primary channel spend allocation.</div>
   </div>
 
   <!-- ACTION PANEL -->
@@ -180,17 +186,17 @@
 
       <div class="action-card">
         <h4>Quality Active Users</h4>
-        <p>Below 20% of registered users → Stop acquisition. Interview 10 users. Identify the drop point in onboarding before resuming paid spend.</p>
+        <p>If below 20% of registered users this week → stop all acquisition immediately. Interview 10 users. Identify the exact drop point in onboarding before any spend resumes. Do not add users to a leaking funnel.</p>
       </div>
 
       <div class="action-card">
-        <h4>Philippines Off-ramp</h4>
-        <p>Partnership with Coins.ph unconfirmed. Launch is conditional. The 25,000-user Philippines target is at risk until the off-ramp agreement is signed.</p>
+        <h4>Philippines Off-Ramp</h4>
+        <p>Coins.ph partnership unsigned. Philippines 25,000-user target is fully conditional. If unsigned by end of month 2, reallocate PH acquisition budget to Vietnam and Malaysia. Base case drops to 75,000 active users without Philippines.</p>
       </div>
 
       <div class="action-card">
-        <h4>Reap / Payward Card Infrastructure</h4>
-        <p>Card infrastructure partner under acquisition. Confirm contractual protection and continuity clauses before scaling card issuance volumes.</p>
+        <h4>Referral Rate</h4>
+        <p>Target ≥ 0.05 referrals per quality active user per month. If below this threshold by day 31, pause referral program. Interview 5 users who referred and 5 who did not before relaunching.</p>
       </div>
 
     </div>
@@ -198,8 +204,9 @@
 
   <!-- FOOTER -->
   <div style="text-align:center;margin-top:24px;font-size:.74rem;color:var(--gray);">
-    Data as of Week 1 &nbsp;|&nbsp; Kite Strategy — June 2026 &nbsp;|&nbsp;
-    Sources: BVNK 2026, Chainalysis 2025, RebelFi, kiteapp.xyz
+    Kite 100K Launch Strategy — June 2026 &nbsp;|&nbsp;
+    Metrics: BVNK 2026, Chainalysis 2025, RebelFi, kiteapp.xyz &nbsp;|&nbsp;
+    Growth model: kite_100k_model.xlsx
   </div>
 
 </div>
@@ -284,11 +291,11 @@ const barCtx = document.getElementById('barMarket').getContext('2d');
 new Chart(barCtx, {
   type: 'bar',
   data: {
-    labels: ['Vietnam', 'Malaysia', 'Singapore', 'Philippines\n(Conditional)'],
+    labels: ['Vietnam', 'Malaysia', 'Singapore', 'Philippines (conditional — off-ramp unsigned)'],
     datasets: [{
       label: 'Month-6 Revenue (USD)',
       data: [48000, 28000, 35000, 52000],
-      backgroundColor: [GREEN, GREEN, GREEN, AMBER],
+      backgroundColor: [GREEN, GREEN, GREEN, '#F59E0B'],
       borderRadius: 6,
       borderSkipped: false,
     }],
