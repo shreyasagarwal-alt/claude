@@ -1,0 +1,10 @@
+.env
+.env.local
+node_modules/
+app/node_modules/
+api/node_modules/
+dist/
+app/dist/
+*.local
+.DS_Store
+corpus/raw/*.pdf

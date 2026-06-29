@@ -1,0 +1,17 @@
+{
+  "productCategory": "pa_pg",
+  "userJourney": "We aggregate payments for D2C merchants. Merchants onboard via our dashboard, customers pay via our checkout page, we settle T+2 to merchant. We hold the float in our current account at HDFC Bank.",
+  "mauRange": "10k_100k",
+  "holdsFunds": "yes_wallet",
+  "partnerBank": "HDFC Bank",
+  "settlementModel": "direct_bank",
+  "kycDepth": "in_person",
+  "kycOwner": "we_own",
+  "piiCollected": ["name_dob", "id_docs"],
+  "dataStorage": "india_cloud",
+  "dataSharing": "vendors_only",
+  "geography": "india_only",
+  "giftCity": "no",
+  "hasLegalCounsel": "yes_retained",
+  "priorRegulatoryContact": "informal"
+}

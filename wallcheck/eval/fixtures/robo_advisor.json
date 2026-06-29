@@ -1,0 +1,17 @@
+{
+  "productCategory": "wealth_robo",
+  "userJourney": "Users input risk profile and goals. Our AI generates a personalised mutual fund portfolio recommendation. Users execute via BSE Star MF. We earn trail commission from AMCs.",
+  "mauRange": "1k_10k",
+  "holdsFunds": "no_saas",
+  "partnerBank": "None — execution via BSE Star MF",
+  "settlementModel": "not_applicable",
+  "kycDepth": "aadhaar_otp",
+  "kycOwner": "vendor",
+  "piiCollected": ["name_dob", "id_docs", "financial"],
+  "dataStorage": "india_cloud",
+  "dataSharing": "vendors_only",
+  "geography": "india_only",
+  "giftCity": "no",
+  "hasLegalCounsel": "no",
+  "priorRegulatoryContact": "no"
+}

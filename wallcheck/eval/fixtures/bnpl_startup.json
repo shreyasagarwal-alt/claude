@@ -1,0 +1,17 @@
+{
+  "productCategory": "bnpl",
+  "userJourney": "User signs up with mobile number and PAN, gets a credit limit via partner NBFC (Vivriti Capital), shops at merchant checkout, repays in 3 EMIs via UPI. We are the tech layer; Vivriti does the lending.",
+  "mauRange": "1k_10k",
+  "holdsFunds": "yes_escrow",
+  "partnerBank": "RBL Bank (nodal) + Vivriti Capital (NBFC)",
+  "settlementModel": "via_partner",
+  "kycDepth": "aadhaar_otp",
+  "kycOwner": "vendor",
+  "piiCollected": ["name_dob", "id_docs", "financial"],
+  "dataStorage": "india_cloud",
+  "dataSharing": "partners",
+  "geography": "india_only",
+  "giftCity": "no",
+  "hasLegalCounsel": "yes_advisor",
+  "priorRegulatoryContact": "no"
+}

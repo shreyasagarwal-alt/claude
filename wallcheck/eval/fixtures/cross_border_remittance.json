@@ -1,0 +1,17 @@
+{
+  "productCategory": "cross_border",
+  "userJourney": "NRIs in the UAE send money to India via our app. We partner with an AD Cat I bank (Axis Bank) who handles MTSS authorisation. We are the app layer; Axis is the principal. Users do eKYC on our app.",
+  "mauRange": "under_1k",
+  "holdsFunds": "no_passthrough",
+  "partnerBank": "Axis Bank (MTSS principal)",
+  "settlementModel": "via_partner",
+  "kycDepth": "video_kyc",
+  "kycOwner": "partner_owns",
+  "piiCollected": ["name_dob", "id_docs", "biometric"],
+  "dataStorage": "us_cloud",
+  "dataSharing": "partners",
+  "geography": "cross_border_inward",
+  "giftCity": "no",
+  "hasLegalCounsel": "yes_retained",
+  "priorRegulatoryContact": "formal"
+}

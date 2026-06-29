@@ -1,0 +1,17 @@
+{
+  "productCategory": "sme_lending",
+  "userJourney": "We are a B2B API. SaaS platforms (GST filing, accounting) embed our credit API to offer their SME customers working capital loans. The NBFC is Lendingkart; we do credit underwriting, they disburse.",
+  "mauRange": "pre_launch",
+  "holdsFunds": "no_saas",
+  "partnerBank": "Lendingkart (NBFC)",
+  "settlementModel": "via_partner",
+  "kycDepth": "none",
+  "kycOwner": "partner_owns",
+  "piiCollected": ["name_dob", "id_docs", "financial"],
+  "dataStorage": "us_cloud",
+  "dataSharing": "broad",
+  "geography": "india_only",
+  "giftCity": "no",
+  "hasLegalCounsel": "no",
+  "priorRegulatoryContact": "no"
+}

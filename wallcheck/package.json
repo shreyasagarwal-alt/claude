@@ -1,0 +1,11 @@
+{
+  "name": "wallcheck",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev:api": "cd api && npm run dev",
+    "dev:app": "cd app && npm run dev",
+    "test:prompt": "cd api && tsx ../scripts/test_prompt.ts",
+    "build": "cd app && npm run build"
+  }
+}
